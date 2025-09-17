@@ -1,0 +1,325 @@
+/* src/components/ProctorDashboard.css */
+.proctor-dashboard {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.students-section {
+  margin-bottom: 2rem;
+}
+
+.students-section h3 {
+  color: #2d3748;
+  margin-bottom: 1rem;
+  padding: 0 0.5rem;
+}
+
+.students-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.student-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.student-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.student-card.selected {
+  border: 2px solid #667eea;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.student-header {
+  padding: 1rem;
+  background: #f7fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.student-header h4 {
+  color: #2d3748;
+  margin-bottom: 0.25rem;
+}
+
+.student-id {
+  color: #718096;
+  font-size: 0.875rem;
+}
+
+.student-streams {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+
+.mini-stream {
+  position: relative;
+  text-align: center;
+}
+
+.stream-label {
+  font-size: 0.75rem;
+  color: #4a5568;
+  margin-bottom: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #dc3545;
+}
+
+.status-dot.active {
+  background: #28a745;
+}
+
+.mini-video {
+  width: 100%;
+  height: 80px;
+  background: #000;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.student-controls {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem;
+  justify-content: center;
+}
+
+.warning-btn, .flag-btn, .record-btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.warning-btn {
+  background: #fbbf24;
+  color: #92400e;
+}
+
+.warning-btn:hover {
+  background: #f59e0b;
+}
+
+.flag-btn {
+  background: #fca5a5;
+  color: #991b1b;
+}
+
+.flag-btn:hover {
+  background: #f87171;
+}
+
+.record-btn {
+  background: #c084fc;
+  color: #581c87;
+}
+
+.record-btn:hover {
+  background: #a855f7;
+}
+
+.detailed-view {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.detailed-header {
+  background: #667eea;
+  color: white;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.detailed-header h3 {
+  margin: 0;
+}
+
+.close-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.large-streams {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.large-stream h4 {
+  color: #2d3748;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.large-video {
+  width: 100%;
+  height: 300px;
+  background: #000;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.detailed-controls {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  justify-content: center;
+  background: #f7fafc;
+  border-top: 1px solid #e2e8f0;
+}
+
+.detailed-controls .warning-btn,
+.detailed-controls .flag-btn,
+.detailed-controls .record-btn {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+}
+
+@media (max-width: 1024px) {
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .large-streams {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .students-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .detailed-controls {
+    flex-direction: column;
+  }
+}
+
+
+/* Add to ProctorDashboard.css */
+
+.debug-btn {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: rgba(0,0,0,0.7);
+  color: white;
+  border: none;
+  border-radius: 3px;
+  width: 20px;
+  height: 20px;
+  font-size: 10px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.debug-btn:hover {
+  background: rgba(0,0,0,0.9);
+}
+
+.mini-stream {
+  position: relative;
+}
+
+.debug-panel {
+  background: white;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-top: 1rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.debug-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.connection-debug {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.connection-state {
+  padding: 0.25rem 0.5rem;
+  border-radius: 3px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.connection-state.connected {
+  background: #d4edda;
+  color: #155724;
+}
+
+.connection-state.connecting {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.connection-state.failed,
+.connection-state.disconnected {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.large-video,
+.mini-video {
+  background: #000;
+  border-radius: 4px;
+}
+
+.large-video:empty::after,
+.mini-video:empty::after {
+  content: "No video";
+  color: #888;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.8rem;
+}
